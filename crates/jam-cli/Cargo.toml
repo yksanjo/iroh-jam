@@ -1,0 +1,13 @@
+[package]
+name = "jam-cli"
+description = "Native jam peer: join a browser jam from the terminal (optionally as a drum bot)"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+jam-core = { path = "../jam-core" }
+iroh = "1.6"
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }

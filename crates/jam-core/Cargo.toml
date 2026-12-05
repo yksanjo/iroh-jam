@@ -1,0 +1,27 @@
+[package]
+name = "jam-core"
+description = "Shared jam state (LWW pattern), signed gossip messages, and the iroh session"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[features]
+default = ["net"]
+# The networked session. Without it, only the pure state/protocol types.
+net = ["dep:iroh", "dep:iroh-gossip", "dep:n0-future", "dep:tokio", "dep:bytes"]
+
+[dependencies]
+iroh-base.workspace = true
+iroh-tickets.workspace = true
+serde.workspace = true
+postcard.workspace = true
+iroh = { workspace = true, optional = true }
+iroh-gossip = { workspace = true, optional = true }
+n0-future = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+bytes = { workspace = true, optional = true }
+anyhow = "1.0.105"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+iroh = { version = "1.6" }

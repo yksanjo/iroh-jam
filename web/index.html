@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>iroh-jam</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>iroh<span>·</span>jam</h1>
+      <p class="tag">a shared drum machine, peer to peer, running iroh in your browser</p>
+      <div id="status" class="status">not connected</div>
+    </header>
+
+    <section id="lobby" class="panel">
+      <p id="lobby-text">Start a jam and send the link to a friend. Everyone edits one pattern.</p>
+      <button id="start" class="primary">Start a jam</button>
+    </section>
+
+    <main id="jam" hidden>
+      <section class="panel bar">
+        <label>Invite link
+          <span class="row">
+            <input id="invite" readonly />
+            <button id="copy">Copy</button>
+          </span>
+        </label>
+        <label>Your name <input id="name" maxlength="32" placeholder="anonymous" /></label>
+        <label>Tempo <span class="row"><input id="bpm" type="range" min="60" max="200" /> <output id="bpm-out"></output></span></label>
+        <button id="play" class="primary">■ Stop</button>
+      </section>
+
+      <section class="panel">
+        <div id="grid" class="grid"></div>
+        <p class="hint">Click cells to toggle. Click a row name or press <kbd>1</kbd>–<kbd>6</kbd> to play a live hit for everyone.</p>
+      </section>
+
+      <section class="panel">
+        <h2>In this jam</h2>
+        <ul id="peers" class="peers"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
